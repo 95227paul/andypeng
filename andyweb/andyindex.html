@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Andy Peng | 彭韋翰 - 數位與感性的視覺連結</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;700&display=swap');
+
+        :root {
+            --color-accent: #f97316;
+            --color-bg: #050505;
+            /* 莫蘭迪灰：確保跨背景高辨識度 */
+            --color-morandi-gray: #b5b5b5; 
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: var(--color-bg);
+            color: #ffffff;
+            scroll-behavior: smooth;
+        }
+
+        /* 影片同款：稜鏡光譜動態背景 */
+        .hero-bg {
+            position: relative;
+            background-color: #000;
+            overflow: hidden;
+            min-height: 100vh;
+        }
+
+        .spectral-engine {
+            position: absolute;
+            bottom: -20%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 140vw;
+            height: 120vh;
+            filter: blur(70px);
+            opacity: 0.8;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .beam {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 2px;
+            height: 150%;
+            transform-origin: bottom center;
+            mix-blend-mode: screen;
+            animation: flow 18s ease-in-out infinite alternate;
+        }
+
+        .beam-1 { background: linear-gradient(to top, transparent, #ff2a00, transparent); transform: rotate(-40deg) scaleX(200); animation-delay: -2s; }
+        .beam-2 { background: linear-gradient(to top, transparent, #f97316, transparent); transform: rotate(-15deg) scaleX(250); animation-delay: -5s; }
+        .beam-3 { background: linear-gradient(to top, transparent, #00f2ff, transparent); transform: rotate(10deg) scaleX(220); animation-delay: -9s; }
+        .beam-4 { background: linear-gradient(to top, transparent, #3c00ff, transparent); transform: rotate(35deg) scaleX(180); animation-delay: -12s; }
+
+        @keyframes flow {
+            0% { transform: rotate(var(--rot-start)) scaleX(var(--scale-start)); opacity: 0.3; }
+            50% { opacity: 0.7; }
+            100% { transform: rotate(calc(var(--rot-start) + 15deg)) scaleX(calc(var(--scale-start) * 1.4)); opacity: 0.4; }
+        }
+
+        .core-glow {
+            position: absolute;
+            bottom: -10%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 500px;
+            height: 400px;
+            background: radial-gradient(ellipse at center, rgba(255,255,255,0.4) 0%, transparent 70%);
+            filter: blur(50px);
+            z-index: 2;
+        }
+
+        .hero-bg::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            opacity: 0.2;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3BaseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 3;
+        }
+
+        .logo-andy { color: var(--color-morandi-gray); }
+        .nav-link { color: var(--color-morandi-gray); transition: color 0.3s ease; }
+        .nav-link:hover { color: var(--color-accent); }
+
+        .glass-card {
+            background: rgba(10, 10, 10, 0.6);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .andy-photo {
+            background-image: url('andy.jpg');
+            background-size: cover;
+            background-position: center;
+            filter: grayscale(100%) contrast(1.2);
+            transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+            background-color: #1a1a1a;
+        }
+        .andy-photo:hover { filter: grayscale(0%) contrast(1); transform: scale(1.02); }
+
+        .section-title { position: relative; display: inline-block; margin-bottom: 2rem; }
+        .section-title::after { content: ''; position: absolute; bottom: -8px; left: 0; width: 40px; height: 4px; background-color: var(--color-accent); }
+
+        .portfolio-img-box {
+            background-size: cover;
+            background-position: center;
+            background-color: #f3f4f6;
+            transition: all 0.6s ease;
+        }
+
+        .ai-workflow-img {
+            max-width: 900px;
+            width: 100%;
+            height: auto;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        #contact {
+            position: relative;
+            background-image: url('mcdonalds-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .contact-overlay {
+            position: absolute;
+            inset: 0;
+            background-color: rgba(255, 255, 255, 0.85); 
+            z-index: 1;
+        }
+
+        .contact-content { position: relative; z-index: 2; }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <nav class="fixed w-full z-50 glass-card py-4 px-6 md:px-12 flex justify-between items-center">
+        <div class="font-bold text-xl tracking-tighter logo-andy uppercase">ANDY <span class="text-orange-500">PENG</span></div>
+        <div class="hidden md:flex space-x-8 text-xs font-bold uppercase tracking-widest">
+            <a href="#about" class="nav-link">關於我</a>
+            <a href="#skills" class="nav-link">專業技能</a>
+            <a href="#portfolio" class="nav-link">作品展示</a>
+            <a href="#ai" class="nav-link">AI 協作</a>
+            <a href="#contact" class="nav-link">聯絡合作</a>
+        </div>
+    </nav>
+
+    <section class="min-h-screen flex items-center justify-center relative hero-bg px-6">
+        <div class="spectral-engine">
+            <div class="beam beam-1" style="--rot-start:-40deg; --scale-start:200;"></div>
+            <div class="beam beam-2" style="--rot-start:-15deg; --scale-start:250;"></div>
+            <div class="beam beam-3" style="--rot-start:10deg; --scale-start:220;"></div>
+            <div class="beam beam-4" style="--rot-start:35deg; --scale-start:180;"></div>
+        </div>
+        <div class="core-glow"></div>
+        <div class="text-center z-10">
+            <span class="text-orange-500 font-bold tracking-[0.5em] uppercase text-xs mb-4 block animate-pulse">Dimension 2026</span>
+            <h1 class="text-7xl md:text-9xl font-bold mb-6 tracking-tighter text-white">Andy Peng</h1>
+            <p class="text-xl md:text-2xl font-light mb-10 text-gray-300 max-w-2xl mx-auto leading-relaxed">在數位冷冽的科技語彙中，<br>揉合純美術最純粹的「有機感性」。</p>
+            <div class="flex flex-col md:flex-row justify-center gap-6">
+                <a href="#portfolio" class="bg-white text-black px-10 py-4 rounded-full hover:bg-orange-600 hover:text-white transition duration-500 shadow-2xl uppercase text-sm font-bold tracking-widest">瀏覽作品</a>
+                <a href="#contact" class="px-10 py-4 rounded-full border border-white/20 text-white hover:bg-white hover:text-black transition duration-500 uppercase text-sm tracking-widest">聯繫我</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-32 px-6 md:px-12 bg-white text-black">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-20 items-center">
+            <div class="relative group">
+                <div class="w-full aspect-[4/5] andy-photo rounded-2xl shadow-2xl overflow-hidden"></div>
+                <div class="absolute -bottom-10 -left-10 bg-black text-white p-10 rounded-sm shadow-2xl z-20">
+                    <p class="text-4xl font-bold italic">700+</p>
+                    <p class="text-[10px] uppercase tracking-widest mt-1 opacity-60">Days of Consistency</p>
+                </div>
+            </div>
+            <div>
+                <h2 class="text-3xl font-bold section-title text-black">關於我 | About Me</h2>
+                <h3 class="text-xl text-orange-600 mb-8 font-light italic">「將數位光學轉譯為感性語言」</h3>
+                <p class="text-gray-500 leading-loose mb-12 text-base">我是彭韋翰，目前就讀文化大學美術系。我的設計哲學建立在「對比」之上：傳統美術的觸感與當代數位光譜的精確。</p>
+                <div class="grid grid-cols-2 gap-12 border-t border-gray-100 pt-10">
+                    <div>
+                        <h4 class="font-bold text-lg uppercase mb-3 text-black tracking-wide">學歷背景</h4>
+                        <p class="text-2xl text-gray-500 font-medium leading-tight">文化大學<br>美術學系</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-lg uppercase mb-3 text-black tracking-wide">職場韌性</h4>
+                        <p class="text-2xl text-gray-500 font-medium leading-tight">和德昌<br>資深服務員</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="py-32 px-6 md:px-12 bg-zinc-950 text-white text-center">
+        <div class="max-w-6xl mx-auto">
+             <h2 class="text-3xl font-bold section-title">專業核心技能</h2>
+             <div class="grid md:grid-cols-3 gap-12 mt-12 text-left">
+                <div class="p-10 border border-white/5 rounded-3xl group hover:border-orange-500 transition bg-white/5">
+                    <h4 class="text-orange-500 font-bold mb-6 uppercase text-3xl tracking-tight">01. Artistic</h4>
+                    <p class="text-gray-400 text-sm leading-relaxed">深厚的彩墨與素描功底，從結構面決定視覺產出的靈魂與厚度。</p>
+                </div>
+                <div class="p-10 border border-white/5 rounded-3xl group hover:border-orange-500 transition bg-white/5">
+                    <h4 class="text-orange-500 font-bold mb-6 uppercase text-3xl tracking-tight">02. Digital</h4>
+                    <p class="text-gray-400 text-sm leading-relaxed">精通 Adobe 系列與數位建模工具，將純美學精準轉譯為商務語言。</p>
+                </div>
+                <div class="p-10 border border-white/5 rounded-3xl group hover:border-orange-500 transition bg-white/5">
+                    <h4 class="text-orange-500 font-bold mb-6 uppercase text-3xl tracking-tight">03. AI Strategy</h4>
+                    <p class="text-gray-400 text-sm leading-relaxed">運用 Gemini 等工具執行工作流優化與靈感發想，實現極致產能優化。</p>
+                </div>
+             </div>
+        </div>
+    </section>
+
+    <section id="portfolio" class="py-32 px-6 md:px-12 bg-white text-black">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-bold section-title text-black">作品展示 | Portfolio</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
+                <div class="group relative overflow-hidden aspect-[3/4] rounded-xl portfolio-img-box" style="background-image: url('fine-art-01.jpg');">
+                    <div class="absolute inset-0 bg-black/80 opacity-0 group-hover:opacity-100 transition duration-500 flex flex-col justify-end p-12 text-white text-left">
+                        <p class="text-orange-500 text-xs font-bold mb-4 uppercase tracking-widest">Fine Art</p>
+                        <h4 class="text-4xl font-bold mb-4">古典石膏像炭筆素描</h4>
+                        <p class="text-gray-300 text-base leading-loose">細膩人像五官結構分析</p>
+                    </div>
+                </div>
+                <div class="md:col-span-2 group relative overflow-hidden bg-zinc-900 rounded-xl min-h-[400px] portfolio-img-box" style="background-image: url('wuyishan-hero.jpg');">
+                    <div class="absolute inset-0 bg-black/80 opacity-0 group-hover:opacity-100 transition duration-500 flex flex-col justify-end p-12 text-white text-left">
+                        <p class="text-orange-500 text-xs font-bold mb-4 uppercase tracking-widest">Featured Project</p>
+                        <h3 class="text-4xl font-bold mb-4">武夷山水・茶空間</h3>
+                        <p class="text-gray-300 text-base leading-loose max-w-xl">讓山水走進校園。將非遺文化轉譯為可親近的現代生活方式。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="ai" class="py-32 px-6 md:px-12 bg-black text-white text-center overflow-hidden relative">
+        <div class="max-w-5xl mx-auto relative z-10">
+            <h2 class="text-3xl font-bold section-title mb-16">AI 協作流程優化</h2>
+            <h3 class="text-4xl md:text-6xl font-bold italic text-orange-500 mb-12">提升視覺溝通效益</h3>
+            <div class="mb-12 relative group inline-block">
+                <div class="absolute -inset-1 bg-gradient-to-r from-orange-600/20 to-blue-600/20 rounded-2xl blur-xl opacity-50 group-hover:opacity-100 transition duration-1000"></div>
+                <img src="ai-workflow-visual.png" alt="AI Collaboration Loop" class="relative rounded-2xl shadow-2xl ai-workflow-img border border-white/10">
+            </div>
+            <p class="text-gray-400 mt-8 max-w-xl mx-auto text-sm uppercase tracking-widest font-light leading-relaxed">AI-Augmented Creativity & Workflow Consultant</p>
+        </div>
+    </section>
+
+    <section id="contact" class="py-32 px-6 md:px-12 text-black">
+        <div class="contact-overlay"></div>
+        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-20 contact-content">
+            <div>
+                <h2 class="text-4xl font-bold mb-8 leading-tight">期待與您共同<br>探索設計的<span class="text-orange-500">新維度</span></h2>
+                <div class="space-y-6 mt-12 text-xl font-bold uppercase tracking-widest">
+                    <p class="hover:text-orange-500 transition cursor-default">andypeng071@gmail.com</p>
+                    <p>0910-903-029</p>
+                </div>
+            </div>
+            <div class="bg-white/80 p-10 rounded-2xl shadow-xl backdrop-blur-sm">
+                <form action="https://formspree.io/f/mdabgpdw" method="POST" class="space-y-6">
+                    <input type="text" name="name" placeholder="您的姓名" required class="w-full border-b border-zinc-200 bg-transparent py-3 outline-none focus:border-orange-500 transition text-sm">
+                    <input type="email" name="email" placeholder="聯絡電子郵件" required class="w-full border-b border-zinc-200 bg-transparent py-3 outline-none focus:border-orange-500 transition text-sm">
+                    <textarea name="message" placeholder="訊息內容" required class="w-full border-b border-zinc-200 bg-transparent py-3 outline-none focus:border-orange-500 transition h-32 text-sm"></textarea>
+                    <input type="hidden" name="_subject" value="來自個人作品集的合作洽詢">
+                    <button type="submit" class="w-full bg-black text-white py-4 rounded-full hover:bg-orange-600 transition font-bold uppercase tracking-widest text-xs">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-16 px-6 border-t border-white/5 bg-black text-center">
+        <div class="font-bold text-lg mb-4 logo-andy uppercase tracking-tighter">ANDY <span class="text-orange-500">PENG</span></div>
+        <p class="text-[10px] text-gray-600 uppercase tracking-widest">&copy; 2026 Portfolio. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
